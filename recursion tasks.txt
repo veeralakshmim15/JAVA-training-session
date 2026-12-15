@@ -1,0 +1,279 @@
+                                                                                       recursion tasks 
+
+
+
+
+1,The Ancient Temple Staircase
+
+Concepts: Basic recursion, base condition and recursive calls.
+
+Problem Statement
+
+During an archaeological expedition, Rithika discovers an ancient temple containing a staircase with a unique arrangement of lamps. The first step contains one lamp, the second step contains two lamps, and every subsequent step contains one additional lamp compared to the previous step.
+
+The archaeological department wants to restore the entire staircase and needs to determine the total number of lamps required. Rithika decides to calculate the requirement by combining the lamps on the current step with the total number of lamps on all previous steps.
+
+Write a Java program to determine the total number of lamps using recursion.
+
+Input Format
+
+A single integer N representing the number of steps.
+
+Output Format
+
+Print the total number of lamps required.
+
+Sample Input 1
+
+5
+
+Sample Output 1
+
+15
+
+Sample Input 2
+
+10
+
+Sample Output 2
+
+55
+
+Sample Input 3
+
+20
+
+Sample Output 3
+
+210
+
+Constraints
+
+1 ≤ N ≤ 1000
+
+Define a recursive function countLamps(int n).
+
+Loops and direct mathematical summation formulas are not allowed.
+
+
+pgrm :
+
+
+
+import java.util.*;
+
+class Main {
+    static int countlamps(int n){
+        if(n==1){
+            
+           return 1;
+        }
+        return n + countlamps(n-1);
+        
+    }
+
+    
+    public static void main(String[] args) {
+        Scanner sc=new Scanner (System.in);
+        int n=sc.nextInt();
+            {
+        System.out.println(countlamps(n));
+    }
+    }
+}
+
+  op:
+
+5
+15
+
+
+
+
+
+
+2.The Auditorium Arrangement
+
+Concepts: Functions, factorial and return values.
+
+Problem Statement
+
+A cultural festival is being organized by Deepika, where a selected group of performers will be seated in a single row before the competition begins. Every performer must occupy exactly one chair, and changing the position of even one performer creates a different seating arrangement.
+
+Deepika wants to determine how many different seating arrangements are possible before finalizing the seating plan. She needs a reusable calculation module because the number of performers varies for each event.
+
+Write a Java program to calculate the total number of possible arrangements.
+
+Input Format
+
+A single integer N representing the number of performers.
+
+Output Format
+
+Print the total number of possible seating arrangements.
+
+Sample Input 1
+
+4
+
+Sample Output 1
+
+24
+
+Sample Input 2
+
+5
+
+Sample Output 2
+
+120
+
+Sample Input 3
+
+7
+
+Sample Output 3
+
+5040
+
+Constraints
+
+1 ≤ N ≤ 20
+
+Define a function countArrangements(int n).
+
+Use the long data type to store the result.
+
+
+
+
+
+pgrm :
+
+
+
+import java.util.*;
+
+public class Main {
+
+  
+    public static int  countArg(int n) {
+        int  fact = 1;
+        for (int i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+        return fact;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+            int n = sc.nextInt();{
+            System.out.println(countArg(n));
+        
+     
+    }
+}
+}
+
+
+
+
+op:
+
+4
+24
+
+
+
+
+
+palindrome 
+
+
+
+
+import java.util.*;
+
+class Palindrome
+{
+    static int rev = 0;
+
+    static int reverse(int n)
+    {
+        if(n != 0)
+        {
+            int digit = n % 10;
+            rev = rev * 10 + digit;
+            reverse(n / 10);
+        }
+        return rev;
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        int num = n;
+        int result = reverse(n);
+
+        if(num == result)
+            System.out.println("Palindrome Number");
+        else
+            System.out.println("Not Palindrome Number");
+    }
+}\
+
+
+
+op:
+
+121
+palindrome 
+
+
+
+
+
+4.Armstrong number 
+
+
+import java.util.*;
+
+class Armstrong{
+    static int sum=0;
+static int armstrong(int n)
+    {
+        if(n!=0){
+            int digit=n%10;
+            sum=sum+digit*digit*digit;
+            armstrong(n/10);
+            
+        }
+        return sum;
+    }
+    
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        int num = n;
+        int result = armstrong(n);
+
+        if(num == result)
+            System.out.println("Armstrong  Number");
+        else
+            System.out.println("Not Armstrong Number");
+    }
+}
+
+
+op:
+
+153 Armstrong number 
+
+
+
+

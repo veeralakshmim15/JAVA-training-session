@@ -1,0 +1,142 @@
+                                                                                       RECURSION 
+
+function call itself 
+
+import java.util.*;
+class Main {
+        public static int fact(int n)
+    {
+        if(n==0)
+            return 1;
+        return n*fact(n-1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        System.out.println(fact(num));
+    }
+}
+
+
+op:
+
+5
+120 
+
+
+
+fact :
+
+import java.util.*;
+class Main {
+        public static int fact(int c ,int n)
+    {
+        if(n==0) 
+        {
+            System.out.println(c);
+        return 1;
+        }
+    System.out.println(n);
+        return n*fact(c+1,n-1);
+    }
+
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int count=0;
+        System.out.println(fact(count,num));
+    }
+}
+
+
+
+op:
+
+5
+5
+4
+3
+2
+1
+5
+120
+
+
+import java.util.*;
+
+class Main {
+     static void process(int n,int s,int p) {
+
+         if(n==0)
+         {
+             if(sum==product){
+                 System.out.println("Accepted");
+                 
+             }else{
+                 System.out.println("rejected");
+                 return;
+             }
+             s=s+(n%10);
+             p=p*(n%10);
+             n=n/10;
+             proces(n,s,p);
+             return;
+         }
+             public static void main(String[]args) {
+              Scanner sc=new Scanner (System.in);
+              int n=sc.nextInt();
+              int sum=0,product=1;
+              
+              process(num,sum,prod);
+     }
+}
+
+
+
+op:
+
+123 accepted
+
+
+
+
+
+import java.util.*;
+
+class Main {
+     static int rev=0;
+static void reverse(int n){
+    if(n==0){
+        System.out.println(rev);
+        return;
+    }
+        rev=rev*10+(n%10);
+    n=n/10;
+         reverse(n);
+    return;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+
+        reverse(n);
+       
+    }
+
+}
+
+
+
+123
+321
+
+
+
+
+
+
+
+
