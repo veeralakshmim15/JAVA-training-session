@@ -1,0 +1,209 @@
+DAY 2 JAVA PROGRAMMING 
+ODDEVEN 
+
+import java.util.*;
+class Main
+    {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner (System.in);
+        int a=sc.nextInt();
+        if((a/2)*2==a){
+            System.out.println("even");
+        }
+        else
+        {
+            System.out.println("odd");
+        }
+    }
+    }
+
+OUTPUT: 
+
+4
+even
+
+11
+odd
+
+
+The Dividing Competition
+
+Problem Statement:
+
+During a mathematics competition, teacher Mrs. Lakshmi gives two students, Karthik and Naveen, a pair of numbers. She asks them to find out whether the first number can be divided evenly by the second number.
+
+However, she introduces an additional challenge. If the first number is divisible by the second number, they must also determine whether the quotient is even or odd.
+
+Karthik decides to write a Java program that performs both operations automatically.
+
+Given two integers, help Karthik display whether the division is possible without a remainder and classify the resulting quotient.
+
+Sample Input 1:
+
+20 5
+
+Sample Output 1:
+
+Divisible
+
+Quotient: 4
+
+Even Quotient
+
+Sample Input 2:
+
+21 3
+
+Sample Output 2:
+
+Divisible
+
+Quotient: 7
+
+Odd Quotient
+
+Sample Input 3:
+
+22 5
+
+Sample Output 3:
+
+Not Divisible
+
+Constraints:
+
+1 ≤ A, B ≤ 100000
+
+The second number must not be zero.
+
+Use modulus and conditional statements.  
+
+
+
+
+
+
+program :
+
+import java.util.*;
+
+class sample{
+  public static void main (String args[])
+  {
+  Scanner sc =new Scanner(System.in);
+    int n=sc.nextInt();
+    int m=sc.nextInt();
+    if(m!=0 && n==0){
+      System.out.println("divisible");
+      int q=n/m;
+      if(q%2==0)
+      System.out.println("Even number");
+    }
+      if(n%m==1){
+        System.out.println(" not Divisible");
+        System.out.println("odd number");
+      }
+      else {
+        System.out.println("not divisible");
+      }
+  }
+  }
+
+
+
+The Shopping Festival
+
+Problem Statement:
+
+A shopping mall named Royal Trends is organizing a grand shopping festival during the holiday season. The management announces that customers will receive discounts based on the total amount of their purchases. Customers purchasing products worth less than ₹1,000 will not receive any discount. Customers spending between ₹1,000 and ₹4,999 will receive a 10% discount, while customers spending between ₹5,000 and ₹9,999 will receive a 20% discount. Customers whose purchases reach ₹10,000 or more will receive a 30% discount.
+
+A cashier named Divya is responsible for calculating the final bills, but the increasing number of customers makes manual calculations difficult. She requests the development team to create an automated billing application.
+
+Given the total purchase amount of a customer, write a Java program to calculate the discount amount and the final amount payable.
+
+Sample Input 1:
+
+800
+
+Sample Output 1:
+
+Discount: 0
+
+Final Amount: 800
+
+Sample Input 2:
+
+3000
+
+Sample Output 2:
+
+Discount: 300
+
+Final Amount: 2700
+
+Sample Input 3:
+
+12000
+
+Sample Output 3:
+
+Discount: 3600
+
+Final Amount: 8400
+
+Constraints:
+
+0 ≤ Purchase Amount ≤ 1000000
+
+Use conditional statements.
+
+Calculate the discount based on the applicable purchase range.
+
+
+program :
+  
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner (System.in);
+        int a=sc.nextInt();
+        int dis=0;
+        if(a>=10000)
+            dis=a*30/100;
+            else if(a>9999 && a>=5000 )
+                    dis =a*20/100;
+                else if(a<=4999 && a>=1000)
+                    dis =a*10/100;}
+        System.out.println("discount:"+dis");
+        System.out.println(" total amount:+(a-dis)");
+    }
+} 
+
+
+
+
+switch 
+
+class Main {
+    public static void main(String[] args) {
+        int n=2,sum=10;
+        switch(n){
+                
+        
+        case (13):
+            sum+=5;
+        case (2):
+            sum+=9;
+        case(24):
+            sum+=8;
+        default:
+            sum=sum-5;
+    
+    }
+}
+}
+
+
+

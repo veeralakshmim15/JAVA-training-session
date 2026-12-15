@@ -1,0 +1,310 @@
+class Main {
+    public static void main(String[] args) {
+      int i=0;
+        for(;;){
+            if(i==3)
+                break;
+            System.out.println(++i);
+        }
+    }
+}
+
+
+op:
+
+1
+2
+3
+
+while
+
+class Main {
+    public static void main(String[] args) {
+      int i=1;
+        while(i!=0)
+            i++;
+            System.out.println(i);
+        }
+}
+
+
+
+op:
+
+
+0
+
+
+do while 
+
+
+
+class Main 
+    {
+    public static void main(String[] args) 
+        {
+      int i=0;
+        while(i<8)
+            {
+            do{
+                i++;
+                if(i==3)
+                    break;
+            System.out.println(i);
+                
+            }
+                while(i<5);
+            }
+                }
+    }
+
+
+op: 
+
+1
+2
+4
+5
+6
+7
+8
+
+
+The Secret Research Laboratory
+
+Problem Statement:
+
+A research laboratory named Quantum Labs is developing a numerical verification system for its experimental equipment. Every machine receives a unique identification number, and the laboratory believes that certain numbers possess a special mathematical property.
+
+The verification system first calculates the square of the entered number. It then separates the squared result into two portions. The right-hand portion must contain the same number of digits as the original number, while the remaining digits form the left-hand portion.
+
+The system adds these two portions together. If the resulting value matches the original identification number, the equipment is classified as successfully verified.
+
+The laboratory scientist, Dr. Evelyn, asks a software engineer named Martin to implement this verification mechanism.
+
+Given a number, determine whether it satisfies the laboratory's mathematical verification rule.
+
+Sample Input 1:
+
+45
+
+Sample Output 1:
+
+Verified
+
+Sample Input 2:
+
+55
+
+Sample Output 2:
+
+Verified
+
+Sample Input 3:
+
+23
+
+Sample Output 3:
+
+Not Verified
+
+Constraints:
+
+1 ≤ N ≤ 100000
+
+Do not convert numbers into strings.
+
+Use mathematical operations to separate the squared value.
+
+Handle different digit lengths
+
+
+import java.util.*; 
+
+
+class Main{
+  public static void main (String args[])
+  {
+   Scanner sc= new Scanner(system.in);
+    int sq=n*n;
+    int d=1,cp=n;
+    while(n>0){
+      d=d*10;
+      n=n/10;
+    }
+    int r=sq%d;
+    int l=sq/d;
+    if((l+r)==cp)
+      System.out.println("Verified");
+    else
+      System.out.println("Not verified");
+  }
+}
+
+
+
+op:
+
+45 verified
+
+
+
+
+
+
+The Endless Energy Machine
+
+Problem Statement:
+
+Dr. Vikram and his research assistants, Elena and Joshua, are developing an experimental machine that transforms numerical energy codes. Whenever a number is supplied to the machine, it separates the individual digits, calculates the square of each digit, and combines the results by adding them together. The newly generated value is then supplied back into the machine, and the same transformation continues repeatedly.
+
+During their experiments, Elena discovers that certain energy codes eventually produce the value 1, while others repeatedly generate the same sequence of values without ever reaching 1. The research team considers a machine stable only when its energy code eventually reaches 1. Joshua is assigned to develop a program that determines whether a given energy code leads to a stable condition or becomes trapped in an endless cycle.
+
+Help Joshua develop a Java program that displays Stable if the transformation eventually reaches 1; otherwise, display Unstable.
+
+Sample Input
+
+Sample Output
+
+19
+
+Stable
+
+2
+
+Unstable
+
+7
+
+Stable
+
+Sample Explanation:
+
+For input 19:
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+Do not use arrays or collections to detect repeated values.
+
+Do not convert the number into a String.
+
+The program must terminate even when the value never reaches 1.
+
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        while(n>9){
+            
+            while(n>9){
+                int sum=0;
+                while(n>0){
+                    sum=sum+(n%10)*(n%10);
+                    n=n/10;
+                }
+                n=sum;
+                }
+            if(n==1 || n==7)
+            System.out.println("Stable");
+            else
+                System.out.println("not stable ");
+            }
+    }}
+
+
+op:
+
+19 stable 
+
+1 is happy number
+
+
+
+The Prisoner's Escape Challenge
+
+Problem Statement:
+
+An ancient kingdom has a prison containing a long corridor of numbered cells. During a special celebration, King Alexander decides to release prisoners through an unusual procedure. Initially, every cell is locked. The king appoints several guards, and each guard is assigned a number starting from 1.
+
+The first guard changes the lock status of every cell. The second guard changes the status of every second cell, the third guard changes the status of every third cell, and the process continues until the final guard changes the status of the last cell. Whenever a guard visits a locked cell, it becomes unlocked, and whenever an unlocked cell is visited, it becomes locked again.
+
+The prison supervisor, Marcus, wants to determine which prisoners will be released after all the guards complete their duties.
+
+Given the total number of cells, display the cell numbers that remain unlocked in ascending order, followed by the total number of released prisoners.
+
+Sample Input 1:
+
+10
+
+Sample Output 1:
+
+1 4 9
+
+Count: 3
+
+Sample Input 2:
+
+25
+
+Sample Output 2:
+
+1 4 9 16 25
+
+Count: 5
+
+Sample Input 3:
+
+5
+
+Sample Output 3:
+
+1 4
+
+Count: 2
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+The number of guards is equal to the number of cells.
+
+Do not use arrays to maintain cell status.
+
+Do not use Math.sqrt().
+
+Avoid simulating every guard's movement individually.
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int count=0;
+        for(int i=1;i*i<=n;i++)
+            {
+                System.out.println(i*i)+" ");
+                count++;
+            }
+    
+        System.out.println( );
+        System.out.println("count++ ");
+    }
+}
+
+
+1,4,9 
+
+count 3
+
+
+
+
+
