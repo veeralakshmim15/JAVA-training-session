@@ -1,0 +1,176 @@
+function types program    
+
+
+import java.util.Scanner;
+
+class Main {
+
+    static Scanner sc = new Scanner(System.in);
+    static int n;
+
+    //  With argument, without return
+    static void palindrome(int num) {
+        int temp = num, rev = 0;
+
+        while (num > 0) {
+            int r = num % 10;
+            rev = rev * 10 + r;
+            num = num / 10;
+        }
+
+        if (temp == rev)
+            System.out.println(temp + " is Palindrome");
+        else
+            System.out.println(temp + " is not Palindrome");
+    }
+
+    // Without argument, without return
+    static void adam() {
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
+
+        int sq = num * num;
+        int rev = 0, temp = num;
+
+        while (temp > 0) {
+            rev = rev * 10 + temp % 10;
+            temp /= 10;
+        }
+
+        int revSq = rev * rev;
+        int revOfSq = 0;
+
+        while (sq > 0) {
+            revOfSq = revOfSq * 10 + sq % 10;
+            sq /= 10;
+        }
+
+        if (revSq == revOfSq)
+            System.out.println(num + " is Adam Number");
+        else
+            System.out.println(num + " is not Adam Number");
+    }
+
+    //  Without argument, with return
+    static boolean prime() {
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
+
+        if (num <= 1)
+            return false;
+
+        for (int i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i == 0)
+                return false;
+        }
+
+        return true;
+    }
+
+    //  With argument, with return
+    static boolean happy(int num) {
+        while (num != 1 && num != 4) {
+            int sum = 0;
+
+            while (num > 0) {
+                int r = num % 10;
+                sum += r * r;
+                num /= 10;
+            }
+
+            num = sum;
+        }
+
+        return num == 1;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("1. Palindrome");
+        System.out.println("2. Adam Number");
+        System.out.println("3. Prime Number");
+        System.out.println("4. Happy Number");
+
+        System.out.print("Enter your choice: ");
+        int ch = sc.nextInt();
+
+        switch (ch) {
+
+            case 1:
+                System.out.print("Enter number: ");
+                n = sc.nextInt();
+                palindrome(n);
+                break;
+
+            case 2:
+                adam();
+                break;
+
+            case 3:
+                if (prime())
+                    System.out.println("Prime Number");
+                else
+                    System.out.println("Not Prime Number");
+                break;
+
+            case 4:
+                System.out.print("Enter number: ");
+                n = sc.nextInt();
+
+                if (happy(n))
+                    System.out.println(n + " is Happy Number");
+                else
+                    System.out.println(n + " is not Happy Number");
+                break;
+
+            default:
+                System.out.println("Invalid Choice");
+        }
+
+        sc.close();
+    }
+}
+
+
+
+
+op:
+
+
+
+1. Palindrome
+2. Adam Number
+3. Prime Number
+4. Happy Number
+Enter your choice: 1
+Enter number: 121
+121 is Palindrome
+
+
+1. Palindrome
+2. Adam Number
+3. Prime Number
+4. Happy Number
+Enter your choice: 2
+Enter number: 12
+12 is Adam Number
+
+
+1. Palindrome
+2. Adam Number
+3. Prime Number
+4. Happy Number
+Enter your choice: 3
+Enter number: 3
+Prime Number
+
+
+1. Palindrome
+2. Adam Number
+3. Prime Number
+4. Happy Number
+Enter your choice: 4
+Enter number: 1
+1 is Happy Number
+
+

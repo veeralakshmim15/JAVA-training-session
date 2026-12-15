@@ -1,0 +1,305 @@
+day 3:java training  
+
+break :
+
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<6)
+            i++;
+        if(i==3)
+            break;
+        System.out.println(i);
+        
+        
+    }
+}
+
+
+
+op:
+error break doesn't work within loop
+
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<6){
+            
+            i++;
+        if(i==3)
+            break;
+        System.out.println(i);
+        
+        }
+    }
+}
+
+op:
+
+1
+2
+
+
+
+continue 
+
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<6){
+            
+            i++;
+        if(i==3)
+            continue;
+        System.out.println(i);
+        
+        }
+    }
+}
+
+
+
+op:
+1
+2
+4
+5
+6
+
+
+
+label :
+
+class Main {
+    public static void main(String[] args) {
+        int i=0,j=0;
+        l1:while(i<6){
+            i++;
+            while(j<5){
+                j++;
+        if(j==3)
+            break l1;
+        System.out.println(i+" ");
+        
+        }
+    }
+}
+}
+
+op:
+
+1
+1
+
+
+
+he Secret Number Auction
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+During a charity auction, three organizers, Varun, Olivia, and Michael, introduce an unusual competition involving numbered auction tickets. Every ticket contains a positive integer, and the value of a ticket is determined by adding all its individual digits.
+
+The organizers receive two numbers representing the starting and ending ticket numbers. They must examine every ticket within this range and identify the ticket having the highest digit total.
+
+If multiple tickets have the same highest total, the ticket with the smallest identification number must be selected as the winner.
+
+Given the starting and ending ticket numbers, help the organizers identify the winning ticket and its digit total.
+
+Sample Input 1:
+
+10 30
+
+Sample Output 1:
+
+Winning Ticket: 29
+
+Digit Total: 11
+
+Sample Input 2:
+
+100 120
+
+Sample Output 2:
+
+Winning Ticket: 119
+
+Digit Total: 11
+
+Sample Input 3:
+
+19 28
+
+Sample Output 3:
+
+Winning Ticket: 19
+
+Digit Total: 10
+
+Constraints:
+
+1 ≤ Start ≤ End ≤ 100000
+
+Do not convert numbers into strings.
+
+Use nested loops and mathematical operations.
+
+Select the smallest number in case of a tie.
+
+
+
+
+pgrm:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        
+        int a=sc.nextInt();
+        int b =sc.nextInt();
+        int max=0,win=0;
+           for(int i =a;i<=b;i++)
+               {
+                   
+                       int sum=0,num=i;
+                   while(num>0)
+                       {
+                           sum=sum+(num%10);
+                           num=num/10;
+                       }
+                   if(max<sum)
+                   {
+                       max=sum;
+                       win=i;
+                   }
+               }
+         
+        System.out.println(win );
+        System.out.println("Max: " +max );
+    }
+}
+
+
+
+op:
+
+
+10
+30
+29
+Max: 11
+
+
+
+
+The Mysterious Exhibition Counter
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+At a science exhibition, Professor Fernandez demonstrates a machine that performs repeated numerical transformations. Whenever a positive integer is entered, the machine separates its individual digits and adds them together.
+
+If the resulting value contains more than one digit, the machine repeats the same operation using the newly generated value. The transformation continues until only a single-digit value remains.
+
+A student named Shalini wants to recreate this machine using Java. In addition to displaying the final value, she wants the application to calculate how many transformations were required.
+
+Given the initial number, help Shalini implement the numerical transformation machine.
+
+Sample Input 1:
+
+9875
+
+Sample Output 1:
+
+Final Value: 2
+
+Transformations: 3
+
+Sample Input 2:
+
+999
+
+Sample Output 2:
+
+Final Value: 9
+
+Transformations: 2
+
+Sample Input 3:
+
+7
+
+Sample Output 3:
+
+Final Value: 7
+
+Transformations: 0
+
+Sample Explanation:
+
+Total transformations: 3
+
+Constraints:
+
+1 ≤ N ≤ 10⁹
+
+Do not use String conversion.
+
+Use nested loops.
+
+Count each complete digit-sum operation as one transformation.
+
+
+
+
+prgm:
+
+
+import java.util.*;
+
+class Sample  {
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        
+        int n = sc.nextInt();
+        
+        int transformations = 0;
+
+    
+        while (n >= 10) {
+            transformations++;
+            int sum = 0;
+
+            
+            while (n > 0) {
+                sum += n % 10; 
+                n /= 10;       
+            }
+
+            
+            n = sum;
+        }
+
+    
+        System.out.println("Final Value: " + n);
+        System.out.println("Transformations: " + transformations);
+        
+        
+    }
+}
+
+
+
+op:
+
+9895
+Final Value: 4
+Transformations: 2
+
+
+
+
+

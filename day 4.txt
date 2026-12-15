@@ -1,0 +1,94 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+         int row=6;
+        
+        for(int i=1;i<=row;i++){
+            for(int j=1;j<=row;j++)
+                {
+                    
+                
+        int top=i;
+        int left =j;
+        int bot=row-i+1;
+        int right=row-j+1;
+        int min=Math.min(Math.min(top,bot),Math.min(left,right));
+        System.out.print(min);
+    }
+     System.out.println();
+    }
+}
+}
+
+
+
+
+op:
+
+111111
+122221
+123321
+123321
+122221
+111111
+
+
+
+
+
+
+class Main {
+    public static void main(String[] args) {
+       int  num=123;
+       int  rev=0;
+        
+        while(num>0){
+            
+       int d=num%10;
+        rev=rev*10+d;
+        num=num/10;
+        }
+       
+        System.out.print(rev);
+    }
+}
+
+
+op:
+
+321
+
+
+
+
+
+prime
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+         int num=sc.nextInt();
+int count=0;
+for(int i=2;i<=Math.sqrt(num);i++){
+    {
+             if(num%i==0)
+                 count++;
+    }
+    if(count==0)
+             System.out.println("Prime number");
+             
+        else
+            System.out.println("Non prime number");
+        }
+       
+    }
+}
+
+
+op:
+
+5 prime 
+6 non prime
