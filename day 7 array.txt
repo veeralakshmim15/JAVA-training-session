@@ -1,0 +1,202 @@
+                                                                  day 7 array
+
+
+sum
+
+import java.util.*;
+
+class Main {
+    
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int l=sc.nextInt();
+        int sum=0;
+       
+        for(int i=0;i<n;i++)
+            
+            {
+            if(arr[i]%10==l)
+            {
+                sum=sum+arr[i];
+        }
+                System.out.println(sum);
+            }
+}
+}
+
+
+op:
+
+3
+12 23 13
+3
+0
+23
+36
+
+2.
+
+
+import java.util.*;
+
+class Main {
+    
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int l=sc.nextInt();
+        int sum=0;
+       
+        for(int i=0;i<n;i++)
+            {
+                int um=arr[i];
+                while(n>0)
+                    {
+                        if(n%10==l){
+                            sum=sum+arr[i];
+                        
+                        break;
+                    }
+                    }
+            }
+                System.out.println(sum);
+            
+}
+}
+
+op:
+
+
+
+3
+23 12 34
+3
+69
+   
+
+Max 
+
+
+import java.util.*;
+class Main {
+    
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            {
+        arr[i]=sc.nextInt();}
+        int max=arr[0];
+        int min=arr[0];
+        
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            if(max<num){
+                max=num;
+        }
+            if(min>num){
+                min=num;
+        }
+    }
+    System.out.println("max"  );
+        System.out.println("min" );
+    }
+}
+
+
+            
+        
+
+op:3
+
+2 4 5
+5
+2
+
+
+
+
+
+
+import java.util.*;
+class Main {
+    
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt
+            int max=Integer.MIN VALUE,mi=-1;
+        for(int i=0;i<n;i++){
+            if(max<arr[i]){
+                max=arr[i];
+                mi=i;
+            }
+        }
+       max=Integer.MIN VALUE,mi=-1;
+        for(int i=0;i<n;i++){
+            if(max<arr[i] && i!=mi){
+                max=arr[i];
+            
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            if(max<num){
+                max=num;
+        }
+        }
+    System.out.println("max"  );
+  
+    }
+}
+
+}
+            
+
+
+
+smax
+
+import java.util.*;
+class Main {
+    
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int max=Integer.MIN_VALUE,smax=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++)
+            {
+                if(max<arr[i]){
+                    smax=max;
+                    max=arr[i];
+                }
+                else if(smax<arr[i] && max>arr[i])
+                    smax=arr[i];
+            }
+        System.out.println(smax);
+    }
+}
+            
+       
+
+op:
+
+
+4
+23 45 67 21
+45
+
+
+
+        
