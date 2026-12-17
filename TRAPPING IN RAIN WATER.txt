@@ -1,0 +1,101 @@
+                                                                             TRAPPING IN RAIN WATER 
+
+https://i0.wp.com/techiedelight.com/wp-content/uploads/Rain-Water-Trapping.png?w=640&ssl=1
+
+ BRUTE FORCE :
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+          int arr[]=new int[n]; 
+         for(int i=0;i<n;i++)
+        
+         arr[i]=sc.nextInt();
+       int res=0;
+            for(int i=1;i<n-1;i++){
+         int lmax=0;
+        int rmax=0;
+        int min=0;
+            for(int j=i-1;j>=0;j--){
+             if(lmax<arr[j])
+                lmax=arr[j];    
+                
+        }
+            for(int j=i+1;j<n;j++){
+               if(rmax<arr[j])
+                  rmax=arr[j];
+               }
+                    
+           min=Math.min(lmax,rmax);
+           int t=min-arr[i];
+              if(t>0){
+                  res=res+t;
+            }
+            }
+                          System.out.println(res);
+            }
+
+
+}
+        
+
+
+OP:
+
+10
+7 0 4 2 5 0 6 4 0 5 
+25
+
+
+
+
+
+
+2.DP METHOD 
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+          int arr[]=new int[n]; 
+         for(int i=0;i<n;i++)
+        
+         arr[i]=sc.nextInt();
+       int res=0;
+        int left[]=new int[n];
+        int right[]=new int[n];
+             left[0]=arr[0];
+        
+            for(int i=1;i<n;i++)
+                left[i]=Math.max(left[i-1],arr[i]);
+                right[n-1]=arr[n-1];
+                for(int i=n-2;i>=0;i--)
+                    right[i]=Math.max(right[i+1],arr[i]);
+                for(int i=0;i<n;i++)
+                    res=res+(Math.min(left[i],right[i]-arr[i]));
+        System.out.println(res);
+                    }
+    }
+        
+
+       
+    
+OP:
+
+
+
+10
+7 0 4 2 5 0 6 4 0 5 
+25
+
+
+
+
+
+       
+    
+
