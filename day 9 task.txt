@@ -1,8 +1,6 @@
 
                                                                     task day 9
 
-
-
 The Historical Temperature Investigation
 
 Problem Statement
@@ -600,19 +598,19 @@ class Main {
 
         while (top <= bottom && left <= right) {
 
-            // Top row
+      
             for (int i = left; i <= right; i++) {
                 System.out.print(a[top][i] + " ");
             }
             top++;
 
-            // Right column
+            
             for (int i = top; i <= bottom; i++) {
                 System.out.print(a[i][right] + " ");
             }
             right--;
 
-            // Bottom row
+            
             if (top <= bottom) {
                 for (int i = right; i >= left; i--) {
                     System.out.print(a[bottom][i] + " ");
@@ -620,7 +618,7 @@ class Main {
                 bottom--;
             }
 
-            // Left column
+
             if (left <= right) {
                 for (int i = bottom; i >= top; i--) {
                     System.out.print(a[i][left] + " ");
