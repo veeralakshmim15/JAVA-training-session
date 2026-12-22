@@ -1,0 +1,1424 @@
+                                                                                    DAY 12 TASK
+
+
+
+
+Problem 1: The International Travel Expense Management System
+Difficulty: Intermediate
+
+Concepts: Method overloading, different numbers of parameters, return values and conditional statements.
+
+Problem Statement
+An international travel agency managed by Mr. Christopher provides customized travel packages for individuals, families and corporate organizations.
+
+The travel expenses vary depending on the services selected by customers. Some customers require only transportation, while others require accommodation and food arrangements.
+
+The agency charges ₹12 per kilometre for transportation, ₹1500 per day for accommodation and ₹500 per person per day for food.
+
+Customers whose total travel expenses reach or exceed ₹10000 receive a 10% discount on their entire travel expense.
+
+The travel coordinator, Ananya, wants to develop a unified expense calculation system that accepts different combinations of travel requirements without maintaining separate method names for each package.
+
+Given the travel requirements, calculate the original travel expense, discount and final payable amount.
+
+Class and Method Requirements
+Define a class named TravelExpense.
+
+Implement the following overloaded methods:
+
+double calculateExpense(int distance) – Calculates transportation expenses.
+
+double calculateExpense(int distance, int days) – Calculates transportation and accommodation expenses.
+
+double calculateExpense(int distance, int days, int persons) – Calculates transportation, accommodation and food expenses.
+
+Additional methods:
+
+double calculateDiscount(double amount)
+
+double calculateFinalAmount(double amount)
+
+Input Format
+The first line contains an integer T representing the package type.
+
+T = 1: Transportation only.
+
+T = 2: Transportation and accommodation.
+
+T = 3: Transportation, accommodation and food.
+
+The second line contains the corresponding parameters.
+
+Output Format
+The first line contains the original travel expense.
+
+The second line contains the discount amount.
+
+The third line contains the final payable amount.
+
+Display all monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+100
+
+Sample Output 1:
+
+1200.00
+0.00
+1200.00
+
+Sample Input 2:
+
+2
+200 3
+
+Sample Output 2:
+
+6900.00
+0.00
+6900.00
+
+Sample Input 3:
+
+3
+300 4 2
+
+Sample Output 3:
+
+13600.00
+1360.00
+12240.00
+
+Sample Input 4:
+
+1
+1000
+
+Sample Output 4:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 5:
+
+2
+500 4
+
+Sample Output 5:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 6:
+
+3
+250 2 4
+
+Sample Output 6:
+
+10000.00
+1000.00
+9000.00
+
+Constraints
+1 ≤ T ≤ 3
+
+1 ≤ distance ≤ 10000
+
+1 ≤ days ≤ 365
+
+1 ≤ persons ≤ 100
+
+All three expense calculation methods must have the same name.
+
+Discount calculation must be performed using a separate method.
+
+Accommodation charges are calculated per day, not per person.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+
+
+program :
+
+
+
+import java.util.*;
+
+class TravelExpense
+{
+    double calculateExpense(int distance)
+    {
+        return distance * 12;
+    }
+
+    double calculateExpense(int distance, int days)
+    {
+        return (distance * 12) + (days * 1500);
+    }
+
+    double calculateExpense(int distance, int days, int persons)
+    {
+        return (distance * 12) + (days * 1500)
+               + (days * persons * 500);
+    }
+
+    double calculateDiscount(double amount)
+    {
+        if (amount >= 10000)
+        {
+            return amount * 10 / 100;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    double calculateFinalAmount(double amount)
+    {
+        double discount = calculateDiscount(amount);
+        return amount - discount;
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        TravelExpense obj = new TravelExpense();
+
+        double expense = 0;
+
+        if (t == 1)
+        {
+            int distance = sc.nextInt();
+            expense = obj.calculateExpense(distance);
+        }
+        else if (t == 2)
+        {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+
+            expense = obj.calculateExpense(distance, days);
+        }
+        else if (t == 3)
+        {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+
+            expense = obj.calculateExpense(distance, days, persons);
+        }
+
+        double discount = obj.calculateDiscount(expense);
+
+        double finalAmount = obj.calculateFinalAmount(expense);
+
+        System.out.printf("%.2f%n", expense);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", finalAmount);
+
+
+    }
+}
+
+op:
+
+
+2
+100
+3
+5700.00
+0.00
+5700.00
+
+Problem 2: The Automated Warehouse Stock Management System
+Difficulty: Intermediate to Advanced
+
+Concepts: Method overloading, arrays as parameters, different parameter types and object state management.
+
+Problem Statement
+A wholesale distribution company managed by Mr. Benjamin maintains a warehouse containing thousands of identical products.
+
+Products arrive at the warehouse through different suppliers. Some suppliers deliver products individually, while others deliver products in multiple boxes containing an equal number of products. Large suppliers deliver several boxes containing different quantities.
+
+The warehouse supervisor, Keerthana, wants to develop a stock management system capable of processing all three delivery methods through a common operation.
+
+However, the warehouse has a maximum storage capacity. Whenever a delivery exceeds the remaining storage capacity, the entire delivery must be rejected.
+
+The company also wants to determine the number of successful deliveries, rejected deliveries and the final quantity of products available in the warehouse.
+
+Class and Method Requirements
+Define a class named Warehouse.
+
+Private instance variables:
+
+int capacity
+
+int currentStock
+
+int successfulDeliveries
+
+int rejectedDeliveries
+
+Constructor:
+
+- Warehouse(int capacity, int currentStock)
+
+Overloaded methods:
+
+boolean addStock(int quantity) – Adds individual products.
+
+boolean addStock(int boxes, int productsPerBox) – Adds products delivered in equal-sized boxes.
+
+boolean addStock(int[] quantities) – Adds products delivered in boxes of different quantities.
+
+Additional methods:
+
+int getAvailableSpace()
+
+void displaySummary()
+
+Each delivery must be accepted or rejected as a complete operation.
+
+Input Format
+The first line contains two integers representing the warehouse capacity and initial stock.
+
+The second line contains an integer N representing the number of deliveries.
+
+The next N lines contain the delivery type followed by the required parameters.
+
+Type 1: 1 quantity
+
+Type 2: 2 boxes productsPerBox
+
+Type 3: 3 K quantity1 quantity2 ... quantityK
+
+For Type 3, K represents the number of boxes.
+
+Output Format
+For each delivery, print Accepted or Rejected.
+
+After processing all deliveries, print the following on separate lines:
+
+Final stock quantity.
+
+Remaining storage capacity.
+
+Number of successful and rejected deliveries, separated by a space.
+
+Sample Input 1:
+
+100 20
+3
+1 10
+2 3 5
+3 3 5 10 15
+
+Sample Output 1:
+
+Accepted
+Accepted
+Accepted
+75
+25
+3 0
+
+Sample Input 2:
+
+50 30
+3
+1 25
+2 2 5
+1 10
+
+Sample Output 2:
+
+Rejected
+Accepted
+Accepted
+50
+0
+2 1
+
+Sample Input 3:
+
+100 0
+2
+3 4 10 20 30 40
+1 1
+
+Sample Output 3:
+
+Accepted
+Rejected
+100
+0
+1 1
+
+Sample Input 4:
+
+200 100
+3
+2 5 10
+3 3 20 20 20
+1 50
+
+Sample Output 4:
+
+Accepted
+Rejected
+Accepted
+200
+0
+2 1
+
+Sample Input 5:
+
+50 50
+2
+1 5
+2 1 10
+
+Sample Output 5:
+
+Rejected
+Rejected
+50
+0
+0 2
+
+Sample Input 6:
+
+500 100
+4
+1 50
+2 10 20
+3 3 30 40 50
+1 40
+
+Sample Output 6:
+
+Accepted
+Accepted
+Accepted
+Rejected
+470
+30
+3 1
+
+Constraints
+1 ≤ capacity ≤ 10⁹
+
+0 ≤ currentStock ≤ capacity
+
+1 ≤ N ≤ 10⁵
+
+1 ≤ quantity ≤ 10⁶
+
+1 ≤ boxes, productsPerBox ≤ 10⁶
+
+1 ≤ K ≤ 1000
+
+The total number of box quantities across all deliveries will not exceed 10⁶.
+
+All three overloaded methods must be implemented.
+
+A rejected delivery must not modify the current stock.
+
+Each delivery must be counted exactly once.
+
+Use long for intermediate multiplication and summation to avoid integer overflow.
+
+Expected time complexity: O(N + S), where S is the total number of box quantities processed.
+
+
+prgrm:
+
+
+import java.util.Scanner;
+
+class Warehouse
+{
+    int capacity, stock;
+    int success = 0, rejected = 0;
+
+    Warehouse(int c, int s)
+    {
+        capacity = c;
+        stock = s;
+    }
+
+    int getAvailableSpace()
+    {
+        return capacity - stock;
+    }
+
+    boolean addStock(int quantity)
+    {
+        if (quantity <= getAvailableSpace())
+        {
+            stock = stock + quantity;
+            success++;
+            return true;
+        }
+        else
+        {
+            rejected++;
+            return false;
+        }
+    }
+
+    boolean addStock(int boxes, int products)
+    {
+        int total = boxes * products;
+
+        if (total <= getAvailableSpace())
+        {
+            stock = stock + total;
+            success++;
+            return true;
+        }
+        else
+        {
+            rejected++;
+            return false;
+        }
+    }
+
+    boolean addStock(int a[])
+    {
+        int total = 0;
+
+        for (int i = 0; i < a.length; i++)
+        {
+            total = total + a[i];
+        }
+
+        if (total <= getAvailableSpace())
+        {
+            stock = stock + total;
+            success++;
+            return true;
+        }
+        else
+        {
+            rejected++;
+            return false;
+        }
+    }
+
+    void displaySummary()
+    {
+        System.out.println(stock);
+        System.out.println(getAvailableSpace());
+        System.out.println(success + " " + rejected);
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int c = sc.nextInt();
+        int s = sc.nextInt();
+
+        Warehouse obj = new Warehouse(c, s);
+
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++)
+        {
+            int type = sc.nextInt();
+            boolean result = false;
+
+            if (type == 1)
+            {
+                int quantity = sc.nextInt();
+                result = obj.addStock(quantity);
+            }
+            else if (type == 2)
+            {
+                int boxes = sc.nextInt();
+                int products = sc.nextInt();
+                result = obj.addStock(boxes, products);
+            }
+            else if (type == 3)
+            {
+                int k = sc.nextInt();
+                int a[] = new int[k];
+
+                for (int j = 0; j < k; j++)
+                {
+                    a[j] = sc.nextInt();
+                }
+
+                result = obj.addStock(a);
+            }
+
+            if (result)
+                System.out.println("Accepted");
+            else
+                System.out.println("Rejected");
+        }
+
+        obj.displaySummary();
+
+        sc.close();
+    }
+}
+
+
+op:
+
+100
+20
+3
+1 30
+2 5 4
+3 2 10 15
+Accepted
+Accepted
+Accepted
+95
+5
+3 0
+
+
+Problem 3: The Professional Recruitment Evaluation System
+Difficulty: Intermediate to Advanced
+
+Concepts: Method overloading, primitive parameters, object parameters and arrays.
+
+Problem Statement
+A multinational software organization managed by Dr. Fernandez conducts recruitment examinations through different assessment formats.
+
+Some candidates participate only in a technical examination, while others attend both technical and communication examinations. Experienced candidates undergo an additional practical assessment.
+
+The recruitment department follows different evaluation policies depending on the assessment format.
+
+Assessment format
+
+Final score calculation
+
+Technical examination only
+
+Technical score
+
+Technical and communication
+
+70% technical + 30% communication
+
+Technical, communication and practical
+
+50% technical + 20% communication + 30% practical
+
+For group assessments, the organization calculates the arithmetic mean of all participating candidates' final scores.
+
+Candidates or groups obtaining a final score of at least 85 are classified as Excellent, those obtaining at least 70 are classified as Selected, those obtaining at least 50 are classified as Waiting List, and the remaining candidates are classified as Rejected.
+
+The recruitment coordinator, Pavithra, wants to process all assessment formats using a unified evaluation method.
+
+Class and Method Requirements
+Class: Candidate
+
+Instance variables:
+
+String candidateName
+
+double finalScore
+
+Constructor:
+
+- Candidate(String candidateName, double finalScore)
+
+Class: RecruitmentEvaluator
+
+Overloaded methods:
+
+double evaluate(int technical)
+
+double evaluate(int technical, int communication)
+
+double evaluate(int technical, int communication, int practical)
+
+double evaluate(Candidate[] candidates)
+
+Additional method:
+
+- String determineStatus(double score)
+
+Input Format
+The first line contains an integer T representing the assessment format.
+
+T = 1: Technical score.
+
+T = 2: Technical and communication scores.
+
+T = 3: Technical, communication and practical scores.
+
+T = 4: An integer N followed by N lines containing candidate names and their previously calculated final scores.
+
+Output Format
+The first line contains the final score rounded to two decimal places.
+
+The second line contains the recruitment status.
+
+Sample Input 1:
+
+1
+90
+
+Sample Output 1:
+
+90.00
+Excellent
+
+Sample Input 2:
+
+2
+80 60
+
+Sample Output 2:
+
+74.00
+Selected
+
+Sample Input 3:
+
+3
+90 80 70
+
+Sample Output 3:
+
+82.00
+Selected
+
+Sample Input 4:
+
+4
+3
+Arun 80
+Meera 90
+David 100
+
+Sample Output 4:
+
+90.00
+Excellent
+
+Sample Input 5:
+
+3
+50 40 60
+
+Sample Output 5:
+
+51.00
+Waiting List
+
+Sample Input 6:
+
+4
+4
+John 30
+Sophia 40
+Kevin 50
+Priya 60
+
+Sample Output 6:
+
+45.00
+Rejected
+
+Constraints
+1 ≤ T ≤ 4
+
+1 ≤ N ≤ 10⁵
+
+0 ≤ assessmentScore ≤ 100
+
+0 ≤ finalScore ≤ 100
+
+Candidate names contain English letters only.
+
+All four overloaded methods must be implemented.
+
+Group assessments must use an array of Candidate objects.
+
+Recruitment status must be determined using the unrounded final score.
+
+Expected time complexity: O(N) for group assessments and O(1) for individual assessments.
+
+
+
+prgrm:
+
+
+import java.util.Scanner;
+
+class Candidate
+{
+    String name;
+    double score;
+
+    Candidate(String n, double s)
+    {
+        name = n;
+        score = s;
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        RecruitmentEvaluator obj = new RecruitmentEvaluator();
+
+        int t = sc.nextInt();
+        double score = 0;
+
+        if (t == 1)
+        {
+            int technical = sc.nextInt();
+            score = obj.evaluate(technical);
+        }
+        else if (t == 2)
+        {
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+
+            score = obj.evaluate(technical, communication);
+        }
+        else if (t == 3)
+        {
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+            int practical = sc.nextInt();
+
+            score = obj.evaluate(technical, communication, practical);
+        }
+        else if (t == 4)
+        {
+            int n = sc.nextInt();
+
+            Candidate a[] = new Candidate[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                String name = sc.next();
+                double marks = sc.nextDouble();
+
+                a[i] = new Candidate(name, marks);
+            }
+
+            score = obj.evaluate(a);
+        }
+
+        System.out.printf("%.2f%n", score);
+        System.out.println(obj.determineStatus(score));
+
+        sc.close();
+    }
+}
+
+class RecruitmentEvaluator
+{
+    double evaluate(int technical)
+    {
+        return technical;
+    }
+
+    double evaluate(int technical, int communication)
+    {
+        return technical * 0.70 + communication * 0.30;
+    }
+
+    double evaluate(int technical, int communication, int practical)
+    {
+        return technical * 0.50 + communication * 0.20 + practical * 0.30;
+    }
+
+    double evaluate(Candidate a[])
+    {
+        double sum = 0;
+
+        for (int i = 0; i < a.length; i++)
+        {
+            sum = sum + a[i].score;
+        }
+
+        return sum / a.length;
+    }
+
+    String determineStatus(double score)
+    {
+        if (score >= 85)
+            return "Excellent";
+        else if (score >= 70)
+            return "Selected";
+        else if (score >= 50)
+            return "Waiting List";
+        else
+            return "Rejected";
+    }
+}
+
+
+
+op:
+2
+80
+90
+83.00
+Selected
+
+
+Section B – Constructors
+Problem 4: The Intelligent Mobile Network Subscription System
+Difficulty: Intermediate
+
+Concepts: Default constructor, parameterized constructors, constructor overloading and constructor chaining.
+
+Problem Statement
+A telecommunications organization managed by Christopher introduces a flexible mobile network subscription system.
+
+Customers can activate a subscription using a default configuration or customize their monthly data and calling requirements.
+
+The organization provides the following default subscription:
+
+Subscription attribute
+
+Default value
+
+Customer name
+
+Guest
+
+Monthly data allowance
+
+20 GB
+
+Monthly calling allowance
+
+100 minutes
+
+The monthly subscription charge consists of a fixed service charge of ₹99, a data charge of ₹10 per GB and a calling charge of ₹0.50 per minute of allocated calling allowance.
+
+When customers exceed their allocated data or calling allowance, additional charges are applied.
+
+Extra data usage costs ₹15 per GB, while extra calling usage costs ₹1 per minute.
+
+The organization wants every subscription object to be initialized correctly regardless of how much information is provided during registration.
+
+Class and Method Requirements
+Define a class named MobileSubscription.
+
+Instance variables:
+
+String customerName
+
+int dataAllowance
+
+int callingAllowance
+
+Overloaded constructors:
+
+MobileSubscription()
+
+MobileSubscription(String customerName)
+
+MobileSubscription(String customerName, int dataAllowance)
+
+MobileSubscription(String customerName, int dataAllowance, int callingAllowance)
+
+When an attribute is not provided, its default value must be used.
+
+Methods:
+
+double calculateSubscriptionCharge()
+
+double calculateExtraCharge(int dataUsed, int minutesUsed)
+
+double calculateFinalBill(int dataUsed, int minutesUsed)
+
+void displaySubscription()
+
+All constructors must use constructor chaining wherever applicable.
+
+Input Format
+The first line contains an integer T representing the initialization type.
+
+T = 1: Default subscription.
+
+T = 2: Customer name.
+
+T = 3: Customer name and data allowance.
+
+T = 4: Customer name, data allowance and calling allowance.
+
+The last line contains two integers representing the actual data usage in GB and calling usage in minutes.
+
+Output Format
+The first line contains the customer name.
+
+The second line contains the allocated data and calling allowances.
+
+The third line contains the subscription charge.
+
+The fourth line contains the extra usage charge.
+
+The fifth line contains the final bill amount.
+
+Display monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+15 80
+
+Sample Output 1:
+
+Guest
+20 100
+349.00
+0.00
+349.00
+
+Sample Input 2:
+
+2
+Arjun
+25 120
+
+Sample Output 2:
+
+Arjun
+20 100
+349.00
+95.00
+444.00
+
+Sample Input 3:
+
+3
+Sophia 50
+40 90
+
+Sample Output 3:
+
+Sophia
+50 100
+649.00
+0.00
+649.00
+
+Sample Input 4:
+
+4
+Kavin 30 200
+35 250
+
+Sample Output 4:
+
+Kavin
+30 200
+499.00
+125.00
+624.00
+
+Sample Input 5:
+
+4
+Jessica 10 50
+0 0
+
+Sample Output 5:
+
+Jessica
+10 50
+224.00
+0.00
+224.00
+
+Sample Input 6:
+
+3
+Robert 40
+40 150
+
+Sample Output 6:
+
+Robert
+40 100
+549.00
+50.00
+599.00
+
+Constraints
+1 ≤ T ≤ 4
+
+1 ≤ customerName.length() ≤ 50
+
+1 ≤ dataAllowance ≤ 1000
+
+0 ≤ callingAllowance ≤ 10000
+
+0 ≤ dataUsed ≤ 10000
+
+0 ≤ minutesUsed ≤ 100000
+
+All four constructors must be implemented.
+
+Use this() for constructor chaining.
+
+Default values must not be repeatedly initialized in every constructor.
+
+Extra usage charges apply only when usage exceeds the allocated allowance.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+Problem 5: The Customized Computer Configuration System
+Difficulty: Intermediate to Advanced
+
+Concepts: Constructor overloading, copy constructors, independent objects and instance methods.
+
+Problem Statement
+A computer manufacturing organization managed by Leonardo provides customized desktop computers to educational institutions and software companies.
+
+Every computer configuration contains a model name, RAM capacity, storage capacity and graphics card capacity.
+
+Customers may select a standard computer configuration or customize its hardware components according to their requirements.
+
+The company also allows customers to create a new computer configuration by duplicating an existing model and upgrading selected components.
+
+The default configuration contains 8 GB RAM, 256 GB storage and no dedicated graphics memory.
+
+The manufacturing cost is calculated using the following pricing structure:
+
+Component
+
+Cost
+
+Base computer
+
+₹10000
+
+RAM
+
+₹500 per GB
+
+Storage
+
+₹20 per GB
+
+Graphics memory
+
+₹2000 per GB
+
+Whenever a new computer is created by copying an existing configuration, modifications to the new computer must not affect the original computer.
+
+Given the initial computer configuration and hardware upgrades, display the original and upgraded computer configurations along with their manufacturing costs.
+
+Class and Method Requirements
+Define a class named Computer.
+
+Private instance variables:
+
+String modelName
+
+int ram
+
+int storage
+
+int graphics
+
+Overloaded constructors:
+
+Computer(String modelName)
+
+Computer(String modelName, int ram, int storage)
+
+Computer(String modelName, int ram, int storage, int graphics)
+
+Computer(Computer other, String newModelName)
+
+Methods:
+
+void upgradeRAM(int additionalRAM)
+
+void upgradeStorage(int additionalStorage)
+
+void upgradeGraphics(int additionalGraphics)
+
+long calculateCost()
+
+void displayConfiguration()
+
+The copy constructor must preserve the hardware configuration while assigning a new model name.
+
+Input Format
+The first line contains an integer T representing the initialization type.
+
+T = 1: Model name.
+
+T = 2: Model name, RAM and storage.
+
+T = 3: Model name, RAM, storage and graphics capacity.
+
+The next line contains the new model name for the copied computer.
+
+The last line contains three integers representing additional RAM, additional storage and additional graphics capacity.
+
+Output Format
+The first line contains the original model name, RAM, storage, graphics capacity and manufacturing cost.
+
+The second line contains the upgraded model name, RAM, storage, graphics capacity and manufacturing cost.
+
+The third line contains the difference between the manufacturing costs.
+
+Sample Input 1:
+
+1
+BasicPC
+AdvancedPC
+8 256 4
+
+Sample Output 1:
+
+BasicPC 8 256 0 19120
+AdvancedPC 16 512 4 36240
+17120
+
+Sample Input 2:
+
+2
+OfficePC 16 512
+OfficePlus
+8 512 0
+
+Sample Output 2:
+
+OfficePC 16 512 0 28240
+OfficePlus 24 1024 0 42480
+14240
+
+Sample Input 3:
+
+3
+GamingPC 16 512 4
+GamingPro
+16 512 4
+
+Sample Output 3:
+
+GamingPC 16 512 4 36240
+GamingPro 32 1024 8 62480
+26240
+
+Sample Input 4:
+
+1
+StudentPC
+StudentPlus
+0 0 0
+
+Sample Output 4:
+
+StudentPC 8 256 0 19120
+StudentPlus 8 256 0 19120
+0
+
+Sample Input 5:
+
+3
+DesignPC 32 1024 8
+DesignPro
+0 1024 8
+
+Sample Output 5:
+
+DesignPC 32 1024 8 62480
+DesignPro 32 2048 16 98960
+36480
+
+Sample Input 6:
+
+2
+MiniPC 4 128
+MiniPlus
+4 128 2
+
+Sample Output 6:
+
+MiniPC 4 128 0 14560
+MiniPlus 8 256 2 23120
+8560
+
+Constraints
+1 ≤ T ≤ 3
+
+1 ≤ modelName.length() ≤ 50
+
+1 ≤ ram ≤ 1024
+
+1 ≤ storage ≤ 100000
+
+0 ≤ graphics ≤ 128
+
+0 ≤ additionalRAM ≤ 1024
+
+0 ≤ additionalStorage ≤ 100000
+
+0 ≤ additionalGraphics ≤ 128
+
+All four constructors must be implemented.
+
+Use a user-defined copy constructor.
+
+Direct assignment of the original object reference to the new object is not permitted.
+
+Hardware upgrades must affect only the copied object.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+
+
+prgrm:
+
+
+import java.util.Scanner;
+
+class MobileSubscription
+{
+    String name;
+    int data, calling;
+
+    MobileSubscription()
+    {
+        name = "Guest";
+        data = 20;
+        calling = 100;
+    }
+
+    MobileSubscription(String n)
+    {
+        name = n;
+        data = 20;
+        calling = 100;
+    }
+
+    MobileSubscription(String n, int d)
+    {
+        name = n;
+        data = d;
+        calling = 100;
+    }
+
+    MobileSubscription(String n, int d, int c)
+    {
+        name = n;
+        data = d;
+        calling = c;
+    }
+
+    double calculateSubscriptionCharge()
+    {
+        return 99 + data * 10 + calling * 0.50;
+    }
+
+    double calculateExtraCharge(int du, int mu)
+    {
+        int ed = 0, em = 0;
+
+        if (du > data)
+            ed = du - data;
+
+        if (mu > calling)
+            em = mu - calling;
+
+        return ed * 15 + em;
+    }
+
+    double calculateFinalBill(int du, int mu)
+    {
+        return calculateSubscriptionCharge()
+               + calculateExtraCharge(du, mu);
+    }
+
+    void displaySubscription()
+    {
+        System.out.println(name);
+        System.out.println(data + " " + calling);
+    }
+
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        MobileSubscription obj;
+
+        if (t == 1)
+            obj = new MobileSubscription();
+
+        else if (t == 2)
+        {
+            String n = sc.next();
+            obj = new MobileSubscription(n);
+        }
+        else if (t == 3)
+        {
+            String n = sc.next();
+            int d = sc.nextInt();
+
+            obj = new MobileSubscription(n, d);
+        }
+        else
+        {
+            String n = sc.next();
+            int d = sc.nextInt();
+            int c = sc.nextInt();
+
+            obj = new MobileSubscription(n, d, c);
+        }
+
+        int du = sc.nextInt();
+        int mu = sc.nextInt();
+
+        obj.displaySubscription();
+
+        System.out.printf("%.2f%n", obj.calculateSubscriptionCharge());
+        System.out.printf("%.2f%n", obj.calculateExtraCharge(du, mu));
+        System.out.printf("%.2f%n", obj.calculateFinalBill(du, mu));
+
+        sc.close();
+    }
+}
+
+
+op:
+
+
+4
+Arun
+30
+150
+40
+180
+Arun
+30 150
+474.00
+180.00
+654.00
